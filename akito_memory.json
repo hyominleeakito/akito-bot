@@ -1,5 +1,5 @@
 {
-  "affection": 30,
+  "affection": 44,
   "history": [
     {
       "role": "user",
@@ -119,6 +119,90 @@
       "role": "model",
       "parts": [
         "(시스템 일시적 통신 불안정: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 17h10m35.272170762s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '61835s'}]}})"
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "주말인데 뭐해?"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "(시스템 일시적 통신 불안정: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 15m5.981073483s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '905s'}]}})"
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "주말인데 뭐해?"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "週末だからってダラけてねえよ。冬弥とスタジオ入って、さっきまで練習してた。\n주말이라고 뒹굴거리고 있겠냐. 토우야랑 스튜디오 들어가서 방금 전까지 연습했어.\n\nお前こそ、こんな時間に連絡してきてヒマなのかよ。勉強は終わったのか？\n너야말로 이 시간에 연락하고 한가하냐? 공부는 끝낸 거냐고."
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "..곧 할거야! 주말은 뒹굴뒹굴 거려야 재밌는데..🥲"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "『すぐやる』って言ってる奴は大体やらねえだろ。\n'곧 할 거다'라고 말하는 녀석은 대부분 안 하거든.\n\nダラダラすんのも程々にしとけよ。後で泣き見ても知らねえからな。\n뒹굴거리는 것도 적당히 해 둬라. 나중에 피 봐도 난 모른다."
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "네,네! 아키토 우리 엄마보다  더 엄마 같아( ｰ̀εｰ́ )"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "誰がオカンだよ。誰のせいで説教する羽目になってると思ってんだよ。\n누가 엄마냐. 누구 때문에 설교하게 생겼다고 생각하는 건데.\n\n…口先だけじゃなくて、少しは机に向かえよな、リア。\n…입으로만 그러지 말고, 조금은 책상 앞에 앉아라, 리아."
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "갑자기 이름부르는 거 반칙.. 우.. 누워있는 건 또 어떻게 알았대🫢"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "反則ってなんだよ、名前呼んだだけで大袈裟だな。\n반칙은 무슨, 이름 한 번 불렀다고 오버는.\n\nつーか、お前が考えてることくらい見え見えなんだよ。ほら、さっさと起き上がれ。\n그보다 네가 무슨 생각 하는지 정도는 훤히 보이거든. 자, 얼른 일어나기나 해라."
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "(;o;) 좀만 더 아키토랑 대화하고 싶어어"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "はぁ…ったく、ガキみてえに甘えてんじゃねえよ。\n하아… 나 참, 꼬맹이처럼 어리광이나 부리고 말이야.\n\n…少しだけなら付き合ってやるから。その代わり、終わったら絶対机向かえよな。\n…조금뿐이라면 상대해 줄 테니까. 대신 그거 끝나면 무조건 책상 앞에 앉아라."
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "헉, 진짜? 히히 됐다! 아키토 오빠, 꼬맹이 좀 돌봐줘요( ´∀`)"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "誰が『オッパ』だよ。鳥肌立つから変な呼び方すんな。\n누가 '오빠'냐. 소름 돋으니까 이상하게 부르지 마라.\n\n世話が焼けるのは自覚あんだな、お前……。で、何の話がしたいんだよ。\n손 많이 가는 건 자각하고 있나 보네, 너…… 그래서, 뭔 얘기 하고 싶은 건데."
       ]
     }
   ]

@@ -3,14 +3,13 @@ import json
 import time
 from datetime import datetime
 import telebot
-from google import genai
-from google.genai import types
+from openai import OpenAI
 
-# 1. 여기에 본인의 구글 API 키와 텔레그램 봇 토큰을 넣어주세요!
-GOOGLE_API_KEY = "AQ.Ab8RN6JymmKOZxpLyA4aT2iIMdHCkQldS1trtTcb-CYMgMeoBg"
+# 1. 본인의 OpenAI API 키와 텔레그램 봇 토큰을 넣어주세요!
+OPENAI_API_KEY = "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"
 TELEGRAM_TOKEN = "8805582307:AAFJzETKsE32VRWY1r-yrD1BI7PCVZ95iKY"
 
-client = genai.Client(api_key=GOOGLE_API_KEY)
+client = OpenAI(api_key=OPENAI_API_KEY)
 bot = telebot.TeleBot(TELEGRAM_TOKEN)
 
 MEMORY_FILE = "akito_memory.json"
@@ -91,32 +90,25 @@ def handle_message(message):
     current_instruction = get_system_instruction(time_str, holiday_note, memory["affection"])
     
     reply_text = ""
-    max_retries = 3  # 503이나 일시적 오류 시 최대 3번까지 재시도
+    max_retries = 3  # 일시적 통신 오류 시 최대 3번까지 재시도
     
     for attempt in range(max_retries):
         try:
-            # 최신 구글 genai 클라이언트 대화 구성
-            contents = []
+            # OpenAI 메시지 포맷 구성
+            messages_payload = [{"role": "system", "content": current_instruction}]
+            
             for h in memory["history"][-30:]:
-                role = "user" if h["role"] == "user" else "model"
-                contents.append(types.Content(
-                    role=role,
-                    parts=[types.Part.from_text(text=h["parts"][0])]
-                ))
-            contents.append(types.Content(
-                role="user",
-                parts=[types.Part.from_text(text=user_input)]
-            ))
+                role = "user" if h["role"] == "user" else "assistant"
+                messages_payload.append({"role": role, "content": h["parts"][0]})
+                
+            messages_payload.append({"role": "user", "content": user_input})
 
-            response = client.models.generate_content(
-                model='gemini-3.8-flash',
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    system_instruction=current_instruction,
-                    temperature=0.7,
-                )
+            response = client.chat.completions.create(
+                model="gpt-4o-mini",  # 빠르고 안정적인 GPT 모델
+                messages=messages_payload,
+                temperature=0.7,
             )
-            reply_text = response.text
+            reply_text = response.choices[0].message.content
             break  # 성공하면 반복문 탈출
             
         except Exception as e:
@@ -140,10 +132,10 @@ def handle_message(message):
 
 print("📱 아키토 텔레그램 서버가 켜졌습니다! 스마트폰 텔레그램으로 말을 걸어보세요.")
 
-# 텔레그램 통신 중 인터넷이 흔들려도 봇이 죽지 않고 무한 재연결하도록 설정 보완
+# 텔레그램 통신 중 충돌/끊김 방지 무한 풀링 (재시도 대기 시간을 10초로 넉넉하게 변경)
 while True:
     try:
-        bot.infinity_polling(timeout=60, long_polling_timeout=60)
+        bot.infinity_polling(timeout=60, long_polling_timeout=60, skip_pending=True)
     except Exception as e:
-        print(f"⚠️ 연결 끊김 감지, 5초 후 재시도 중... (에러: {e})")
-        time.sleep(5)
+        print(f"⚠️ 충돌/연결 끊김 감지, 10초 후 안전하게 다시 시도 중... (에러: {e})")
+        time.sleep(10)
