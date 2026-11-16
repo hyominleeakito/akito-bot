@@ -7,7 +7,7 @@ from openai import OpenAI
 
 # 1. 본인의 OpenAI API 키와 텔레그램 봇 토큰을 넣어주세요!
 OPENAI_API_KEY = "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"
-TELEGRAM_TOKEN = "8805582307:AAFJzETKsE32VRWY1r-yrD1BI7PCVZ95iKY"
+TELEGRAM_TOKEN = "8805582307:AAEWDmw6CyqlIQqy3EfdCwN9i7wifrHWZ9E"
 
 client = OpenAI(api_key=OPENAI_API_KEY)
 bot = telebot.TeleBot(TELEGRAM_TOKEN)
