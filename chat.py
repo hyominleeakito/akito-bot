@@ -1,6 +1,7 @@
 import os
 import json
 import time
+import traceback
 from datetime import datetime
 import telebot
 from openai import OpenAI
@@ -12,8 +13,8 @@ TELEGRAM_TOKEN = "8805582307:AAEWDmw6CyqlIQqy3EfdCwN9i7wifrHWZ9E"
 # 2. 엔비디아 NIM API 기본 주소(base_url)
 NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 
-# 3. 엔비디아 사이트(build.nvidia.com) 코드 샘플에서 확인한 모델명으로 맞춰서 사용
-NVIDIA_MODEL = "nvidia/llama-3.1-nemoguard-8b-topic-control"
+# 3. 엔비디아 사이트(build.nvidia.com) 코드 샘플에서 복사한 모델명으로 맞춰서 사용
+NVIDIA_MODEL = "meta/llama-3.1-70b-instruct"
 
 client = OpenAI(
     base_url=NVIDIA_BASE_URL,
@@ -78,6 +79,7 @@ def get_system_instruction(current_time_str, holiday_info, current_affection):
 @bot.message_handler(func=lambda message: True)
 def handle_message(message):
     user_input = message.text
+    print(f"\n📩 [수신] {user_input}")
     memory = load_memory()
 
     memory["affection"] = min(100, memory["affection"] + 2)
@@ -116,9 +118,14 @@ def handle_message(message):
                 temperature=0.7,
             )
             reply_text = response.choices[0].message.content
+            print("✅ [응답 성공]")
             break
 
         except Exception as e:
+            print(f"❌ [에러 발생 - 시도 {attempt + 1}/{max_retries}]")
+            print("에러 상세 내용:", repr(e))
+            traceback.print_exc()
+
             if attempt < max_retries - 1:
                 time.sleep(2)
                 continue
@@ -141,6 +148,5 @@ while True:
     try:
         bot.infinity_polling(timeout=60, long_polling_timeout=60, skip_pending=True)
     except Exception as e:
-print("API ERROR:", repr(e))
         print(f"⚠️ 연결 끊김 감지, 10초 후 안전하게 다시 시도 중... (에러: {e})")
         time.sleep(10)
