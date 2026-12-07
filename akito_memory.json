@@ -1,5 +1,5 @@
 {
-  "affection": 94,
+  "affection": 96,
   "history": [
     {
       "role": "user",
@@ -503,6 +503,18 @@
       "role": "model",
       "parts": [
         "(시스템 일시적 통신 불안정: Error code: 410)"
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "자?"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "(시스템 일시적 통신 불안정: Error code: 404)"
       ]
     }
   ]

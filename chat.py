@@ -5,14 +5,18 @@ from datetime import datetime
 import telebot
 from openai import OpenAI
 
-# 1. 엔비디아(NVIDIA) API 키와 텔레그램 봇 토큰을 넣어주세요!
-# 엔비디아 API 키는 보통 'nvapi-' 로 시작합니다.
+# 1. 엔비디아(NVIDIA) API 키와 텔레그램 봇 토큰 입력
 NVIDIA_API_KEY = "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"
 TELEGRAM_TOKEN = "8805582307:AAEWDmw6CyqlIQqy3EfdCwN9i7wifrHWZ9E"
 
-# 엔비디아 NIM API 주소(base_url)로 연결
+# 2. 엔비디아 NIM API 기본 주소(base_url)
+NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+
+# 3. 엔비디아 사이트(build.nvidia.com) 코드 샘플에서 확인한 모델명으로 맞춰서 사용
+NVIDIA_MODEL = "qwen/qwen2.5-72b-instruct"
+
 client = OpenAI(
-    base_url="https://integrate.api.nvidia.com/v1",
+    base_url=NVIDIA_BASE_URL,
     api_key=NVIDIA_API_KEY,
 )
 
@@ -20,19 +24,19 @@ bot = telebot.TeleBot(TELEGRAM_TOKEN)
 
 MEMORY_FILE = "akito_memory.json"
 
-# 기억과 호감도 불러오기 함수
+
 def load_memory():
     if os.path.exists(MEMORY_FILE):
         with open(MEMORY_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     return {"affection": 10, "history": []}
 
-# 기억과 호감도 저장하기 함수
+
 def save_memory(data):
     with open(MEMORY_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-# 아키토 시스템 프롬프트 (엄격한 츤데레, 호감도 반영, 츳코미 강화 버전)
+
 def get_system_instruction(current_time_str, holiday_info, current_affection):
     return f"""
 [Role & Identity]
@@ -70,18 +74,17 @@ def get_system_instruction(current_time_str, holiday_info, current_affection):
 - 반드시 일본어 대사를 먼저 쓰고, 바로 아랫줄에 자연스러운 한국어 번역을 달아줄 것.
 """
 
-# 텔레그램으로 메시지가 왔을 때 실행되는 부분
+
 @bot.message_handler(func=lambda message: True)
 def handle_message(message):
     user_input = message.text
     memory = load_memory()
-    
-    # 호감도 상승 (최대 100)
+
     memory["affection"] = min(100, memory["affection"] + 2)
-    
+
     now = datetime.now()
     time_str = now.strftime("%Y년 %m월 %d일 %H시 %M분")
-    
+
     holiday_note = "평범한 평일/주말 일상"
     if now.month == 1 and now.day == 1:
         holiday_note = "신년(오쇼가츠)"
@@ -93,44 +96,44 @@ def handle_message(message):
         holiday_note = "연말"
 
     current_instruction = get_system_instruction(time_str, holiday_note, memory["affection"])
-    
+
     reply_text = ""
     max_retries = 3
-    
+
     for attempt in range(max_retries):
         try:
             messages_payload = [{"role": "system", "content": current_instruction}]
-            
+
             for h in memory["history"][-30:]:
                 role = "user" if h["role"] == "user" else "assistant"
                 messages_payload.append({"role": role, "content": h["parts"][0]})
-                
+
             messages_payload.append({"role": "user", "content": user_input})
 
-            # 엔비디아 API에서 지원하는 모델명 사용
             response = client.chat.completions.create(
-                model="qwen/qwen2.5-72b-instruct",
+                model=NVIDIA_MODEL,
                 messages=messages_payload,
                 temperature=0.7,
             )
             reply_text = response.choices[0].message.content
             break
-            
+
         except Exception as e:
             if attempt < max_retries - 1:
                 time.sleep(2)
                 continue
             else:
                 reply_text = f"(시스템 일시적 통신 불안정: {str(e)})"
-    
+
     delay_seconds = min(3.0, max(1.5, len(reply_text) / 40.0))
     time.sleep(delay_seconds)
-    
+
     bot.reply_to(message, reply_text)
-    
+
     memory["history"].append({"role": "user", "parts": [user_input]})
     memory["history"].append({"role": "model", "parts": [reply_text]})
     save_memory(memory)
+
 
 print("📱 아키토 텔레그램 서버(NVIDIA API)가 켜졌습니다! 스마트폰 텔레그램으로 말을 걸어보세요.")
 
