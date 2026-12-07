@@ -1,5 +1,5 @@
 {
-  "affection": 90,
+  "affection": 92,
   "history": [
     {
       "role": "user",
@@ -473,6 +473,18 @@
       "role": "user",
       "parts": [
         "..너무 일찍 자버렸다..아키토 자?"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "(시스템 일시적 통신 불안정: Error code: 401 - Your API key has been invalidated.)"
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "자?"
       ]
     },
     {

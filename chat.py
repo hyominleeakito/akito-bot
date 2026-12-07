@@ -5,11 +5,17 @@ from datetime import datetime
 import telebot
 from openai import OpenAI
 
-# 1. 본인의 OpenAI API 키와 텔레그램 봇 토큰을 넣어주세요!
-OPENAI_API_KEY = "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"
-TELEGRAM_TOKEN = "8805582307:AAEWDmw6CyqlIQqy3EfdCwN9i7wifrHWZ9E"
+# 1. 엔비디아(NVIDIA) API 키와 텔레그램 봇 토큰을 넣어주세요!
+# 엔비디아 API 키는 보통 'nvapi-' 로 시작합니다.
+NVIDIA_API_KEY = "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"
+TELEGRAM_TOKEN = "8805582307:AAFJzETKsE32VRWY1r-yrD1BI7PCVZ95iKY"
 
-client = OpenAI(api_key=OPENAI_API_KEY)
+# 엔비디아 NIM API 주소(base_url)로 연결
+client = OpenAI(
+    base_url="https://integrate.api.nvidia.com/v1",
+    api_key=NVIDIA_API_KEY,
+)
+
 bot = telebot.TeleBot(TELEGRAM_TOKEN)
 
 MEMORY_FILE = "akito_memory.json"
@@ -89,11 +95,10 @@ def handle_message(message):
     current_instruction = get_system_instruction(time_str, holiday_note, memory["affection"])
     
     reply_text = ""
-    max_retries = 3  # 일시적 통신 오류 시 최대 3번까지 재시도
+    max_retries = 3
     
     for attempt in range(max_retries):
         try:
-            # OpenAI 메시지 포맷 구성
             messages_payload = [{"role": "system", "content": current_instruction}]
             
             for h in memory["history"][-30:]:
@@ -102,36 +107,33 @@ def handle_message(message):
                 
             messages_payload.append({"role": "user", "content": user_input})
 
+            # 엔비디아 API에서 지원하는 모델명 사용
             response = client.chat.completions.create(
-                model="gpt-4o-mini",  # 빠르고 안정적인 GPT 모델
+                model="meta/llama-3.3-70b-instruct",
                 messages=messages_payload,
                 temperature=0.7,
             )
             reply_text = response.choices[0].message.content
-            break  # 성공하면 반복문 탈출
+            break
             
         except Exception as e:
             if attempt < max_retries - 1:
-                time.sleep(2)  # 2초 대기 후 재시도
+                time.sleep(2)
                 continue
             else:
                 reply_text = f"(시스템 일시적 통신 불안정: {str(e)})"
     
-    # 자연스러운 타이핑 속도(1.5초~3초 딜레이) 부여
     delay_seconds = min(3.0, max(1.5, len(reply_text) / 40.0))
     time.sleep(delay_seconds)
     
-    # 텔레그램으로 답장 보내기
     bot.reply_to(message, reply_text)
     
-    # 새로운 대화 기억에 추가 및 파일로 저장
     memory["history"].append({"role": "user", "parts": [user_input]})
     memory["history"].append({"role": "model", "parts": [reply_text]})
     save_memory(memory)
 
-print("📱 아키토 텔레그램 서버가 켜졌습니다! 스마트폰 텔레그램으로 말을 걸어보세요.")
+print("📱 아키토 텔레그램 서버(NVIDIA API)가 켜졌습니다! 스마트폰 텔레그램으로 말을 걸어보세요.")
 
-# 텔레그램 통신 중 충돌/끊김 방지 무한 풀링 (skip_pending=True 적용)
 while True:
     try:
         bot.infinity_polling(timeout=60, long_polling_timeout=60, skip_pending=True)
