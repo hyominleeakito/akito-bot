@@ -109,7 +109,7 @@ def handle_message(message):
 
             # 엔비디아 API에서 지원하는 모델명 사용
             response = client.chat.completions.create(
-                model="meta/llama-3.3-70b-instruct",
+                model="qwen/qwen2.5-72b-instruct",
                 messages=messages_payload,
                 temperature=0.7,
             )

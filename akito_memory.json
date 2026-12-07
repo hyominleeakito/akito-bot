@@ -1,5 +1,5 @@
 {
-  "affection": 92,
+  "affection": 94,
   "history": [
     {
       "role": "user",
@@ -491,6 +491,18 @@
       "role": "model",
       "parts": [
         "(시스템 일시적 통신 불안정: Error code: 401 - Your API key has been invalidated.)"
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "뭐해?"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "(시스템 일시적 통신 불안정: Error code: 410)"
       ]
     }
   ]
