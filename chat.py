@@ -14,7 +14,7 @@ TELEGRAM_TOKEN = "8805582307:AAEWDmw6CyqlIQqy3EfdCwN9i7wifrHWZ9E"
 NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 
 # 3. 엔비디아 사이트(build.nvidia.com) 코드 샘플에서 복사한 모델명으로 맞춰서 사용
-NVIDIA_MODEL = "meta/llama-3.1-70b-instruct"
+NVIDIA_MODEL = "mistralai/mistral-large-4-1t-a52b"
 
 client = OpenAI(
     base_url=NVIDIA_BASE_URL,
