@@ -141,5 +141,6 @@ while True:
     try:
         bot.infinity_polling(timeout=60, long_polling_timeout=60, skip_pending=True)
     except Exception as e:
+print("API ERROR:", repr(e))
         print(f"⚠️ 연결 끊김 감지, 10초 후 안전하게 다시 시도 중... (에러: {e})")
         time.sleep(10)

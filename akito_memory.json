@@ -1,5 +1,5 @@
 {
-  "affection": 98,
+  "affection": 100,
   "history": [
     {
       "role": "user",
@@ -527,6 +527,18 @@
       "role": "model",
       "parts": [
         "(시스템 일시적 통신 불안정: Error code: 404)"
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "뭐해?"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "(시스템 일시적 통신 불안정: Error code: 500)"
       ]
     }
   ]
