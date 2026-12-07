@@ -8,7 +8,7 @@ from openai import OpenAI
 # 1. 엔비디아(NVIDIA) API 키와 텔레그램 봇 토큰을 넣어주세요!
 # 엔비디아 API 키는 보통 'nvapi-' 로 시작합니다.
 NVIDIA_API_KEY = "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"
-TELEGRAM_TOKEN = "8805582307:AAFJzETKsE32VRWY1r-yrD1BI7PCVZ95iKY"
+TELEGRAM_TOKEN = "8805582307:AAEWDmw6CyqlIQqy3EfdCwN9i7wifrHWZ9E"
 
 # 엔비디아 NIM API 주소(base_url)로 연결
 client = OpenAI(
