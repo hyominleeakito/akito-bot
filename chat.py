@@ -13,7 +13,7 @@ TELEGRAM_TOKEN = "8805582307:AAEWDmw6CyqlIQqy3EfdCwN9i7wifrHWZ9E"
 NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 
 # 3. 엔비디아 사이트(build.nvidia.com) 코드 샘플에서 확인한 모델명으로 맞춰서 사용
-NVIDIA_MODEL = "qwen/qwen2.5-72b-instruct"
+NVIDIA_MODEL = "nvidia/llama-3.1-nemoguard-8b-topic-control"
 
 client = OpenAI(
     base_url=NVIDIA_BASE_URL,

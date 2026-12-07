@@ -1,5 +1,5 @@
 {
-  "affection": 96,
+  "affection": 98,
   "history": [
     {
       "role": "user",
@@ -509,6 +509,18 @@
       "role": "user",
       "parts": [
         "자?"
+      ]
+    },
+    {
+      "role": "model",
+      "parts": [
+        "(시스템 일시적 통신 불안정: Error code: 404)"
+      ]
+    },
+    {
+      "role": "user",
+      "parts": [
+        "아키토 뭐해?"
       ]
     },
     {
